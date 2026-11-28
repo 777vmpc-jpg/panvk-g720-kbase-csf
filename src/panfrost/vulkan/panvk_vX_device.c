@@ -460,7 +460,6 @@ panvk_per_arch(create_device)(struct panvk_physical_device *physical_device,
    device->vk.shader_ops = &panvk_per_arch(device_shader_ops);
    device->vk.check_status = panvk_device_check_status;
    device->vk.get_timestamp = panvk_device_get_timestamp;
-   device->vk.copy_sync_payloads = vk_drm_syncobj_copy_payloads;
 
    device->kmod.allocator = (struct pan_kmod_allocator){
       .zalloc = panvk_kmod_zalloc,
@@ -490,6 +489,9 @@ panvk_per_arch(create_device)(struct panvk_physical_device *physical_device,
       device->kmod.dev = pan_kmod_dev_create(
          os_dupfd_cloexec(physical_device->kmod.dev->fd),
          physical_device->kmod.dev->flags, &device->kmod.allocator);
+      /* Kbase uses CPU sync objects and transfers Android release fences
+       * through its queue submission path. */
+      device->vk.copy_sync_payloads = vk_drm_syncobj_copy_payloads;
    }
 
    if (!device->kmod.dev) {

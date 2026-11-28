@@ -252,8 +252,8 @@ jobs:
           cat > output/meta.json <<'JSON'
           {
             "schemaVersion": 1,
-            "name": "PanVK G720 MC7 BOTW + Peanuts Repair B",
-            "packageVersion": "1.1.9-repair-b",
+            "name": "PanVK G720 MC7 BOTW + Peanuts Android Sync Fix",
+            "packageVersion": "1.1.9-android-sync-fix",
             "driverVersion": "26.3.0-devel",
             "vendor": "Mesa / PanVK",
             "minApi": 30,
